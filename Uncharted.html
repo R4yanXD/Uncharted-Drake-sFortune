@@ -1,0 +1,326 @@
+<!DOCTYPE html> <!-- Versão HTML -->
+<html lang="pt-BR"> <!-- Idioma PT-BR -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificação de caracteres Unicode -->
+    <title>Uncharted: Drake's Fortune</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500&display=swap" rel="stylesheet"> <!--Fonte-->
+    <link rel="stylesheet" href="./css/estilo.css"> <!--CSS Externo-->
+</head>
+<body>
+    
+    <nav> <!--Barra de Navegação-->
+        <a href="Uncharted.html" class="logo">
+        <img class="img" src="img/Logo(Uncharted).png" width="130px">
+        </a>
+        <div class="mobile-menu">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+        </div>
+        <ul class="nav-list"> 
+            <li><a href="#imagem">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#jogabilidade">Jogabilidade</a></li>
+            <li><a href="#personagens">Personagens</a></li>
+            <li><a href="#curiosidades">Curiosidades</a></li>
+            <li><a href="#comentarios">Comentários</a></li>
+        </ul>
+        <button class="btn btn-dark toggle-btn" onclick="alternarTema()" id="btn-tema">🌙</button>
+    </nav>
+
+    
+    <section id="imagem"> <!--Introdução ao Tema-->
+        <h1>Uncharted: Drake's Fortune</h1>
+        <p>Explore o começo da lendária jornada de Nathan Drake em busca de El Dorado.</p>
+    
+        <img src="img/Uncharted.jpg" alt="Nathan Drake" class="imagem">
+        <audio controls loop> <!--Trilha Sonora do Jogo-->
+            <source src="./audio/Nate_s Theme.mp3" type="audio/mp3">
+        </audio>
+        
+    </section>
+    
+
+    <section id="sobre"> <!--Breve explicação sobre o Jogo-->
+        <h2>Sobre o Jogo</h2>
+        <p>Uncharted: Drake's Fortune é um jogo eletrônico de ação-aventura
+        desenvolvido pela Naughty Dog e publicado pela Sony Computer Entertainment e 
+        lançado exclusivamente para PlayStation. <br>
+    <br>
+Na história, os jogadores controlam Nathan Drake, um caçador de tesouros e 
+suposto descendente do explorador sir Francis Drake que parte à procura do 
+tesouro perdido de El Dorado, contando com a ajuda de seu mentor Victor Sullivan 
+e da jornalista Elena Fisher. <br>
+    <br>
+    Drake's Fortune é jogado a partir de uma perspectiva em terceira
+pessoa e incorpora diversos elementos de plataforma na navegação pelos diferentes
+ambientes. Os jogadores usam armas de fogo e combate corpo a corpo a fim de
+combaterem inimigos, solucionarem quebra-cabeças e progredirem pela narrativa.</p>
+    <br>
+        <video controls poster="./img/uncharted-drake_s-fortune.jpg" width="900" height="700"> <!--Vídeo do Jogo com Capa-->
+            <source src="./video/Uncharted-Drake_s-Fortune-Remastered.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="english" src="video/flixier-subtitles.vtt">
+        </video>
+    </section>
+
+    <section id="historia"> <!--Tópico da História-->
+        <h2>História</h2> 
+        <p>
+            O caçador de tesouros Nathan "Nate" Drake, acompanhado pela repórter Elena Fisher, 
+            recupera o caixão de seu autoproclamado ancestral Sir Francis Drake, localizado a 
+            partir de coordenadas escritas em uma herança de família: um anel que Nate usa em 
+            volta do pescoço. O caixão contém o diário de Sir Francis Drake, que dá a localização 
+            de El Dorado. Piratas atacam e destroem o barco de Nate, mas o amigo e mentor de Nate, 
+            Victor "Sully" Sullivan resgata os dois em seu hidroavião. Temendo que a reportagem de 
+            Elena atraia rivais, Nate e Sully a abandonam em uma doca.<br>
+            <br>
+            Chegando ao local indicado pelo diário, Nate e Sully descobrem uma alcova que já abrigou 
+            uma grande estátua e percebem que El Dorado não é uma cidade, mas sim um ídolo de ouro. 
+            Eles encontram um submarino nazista, que contém uma página do diário de Drake mostrando 
+            que a estátua foi levada para uma ilha. Porém, mercenários liderados pelo criminoso 
+            Gabriel Roman, a quem Sully deve uma dívida enorme, e seu tenente Atoq Navarro interceptam 
+            Nate e Sully. Sully é aparentemente morto por um tiro, Nate consegue escapar, encontra 
+            Elena e voa com ela para a ilha.<br>
+            <br>
+            No caminho, o fogo antiaéreo força Nate e Elena a fugir e ambos são separados. Depois de 
+            recuperar suprimentos do hidroavião naufragado, Nate segue em direção a um antigo forte 
+            para encontrar Elena. Capturado brevemente por seu antigo associado Eddy Raja, Elena 
+            liberta Nate e fogem. Depois de encontrar registros mostrando que a estátua foi movida 
+            para o interior, eles descobrem que Sully está vivo e acompanhando Roman e Raja. Nate e 
+            Elena encontram e resgatam Sully que, tendo sobrevivido devido ao diário de Drake ter 
+            bloqueado a bala, explica que estava ganhando tempo para Nate enganando Roman.<br>
+            <br>
+            Pesquisando pelos túneis de um mosteiro, Nate ouve uma discussão entre Roman, Navarro e 
+            Eddy, revelando que Roman contratou Eddy para capturar Nate e proteger a ilha, com a 
+            recompensa sendo uma parte do El Dorado. Após a fuga de Nate, Roman duvida das habilidades 
+            de Eddy e ignora sua afirmação de que algo amaldiçoado na ilha está matando seus homens, 
+            levando-o a dispensar Eddy e sua tripulação. Reagrupando, Nate e Elena encontram uma 
+            passagem que leva a um cofre do tesouro, no qual encontram o corpo de Drake, assumindo 
+            que ele morreu procurando o tesouro. Eles encontram um Eddy aterrorizado e um membro da 
+            tripulação, pouco antes de serem atacados por humanos mutantes que matam o membro da 
+            tripulação. Apesar dos esforços de Nate, Eddy também é morto quando é arrastado para um poço.<br>
+            <br>
+            Nate e Elena escapam e se encontram em um bunker alemão abandonado. Aventurando-se na base, 
+            Nate descobre que os alemães procuraram a estátua durante a Segunda Guerra Mundial, mas 
+            assim como os espanhóis antes deles, foram amaldiçoados pela estátua, fazendo com que se 
+            tornassem mutantes. Sir Francis Drake, sabendo do poder da estátua, tentou mantê-la na 
+            ilha destruindo os navios e inundando a cidade, antes que ele também fosse morto pelos mutantes.<br>
+            <br>
+            Nate retorna para descobrir que Elena foi capturada por Roman e Navarro. Reagrupando-se com 
+            Sully, ele não consegue impedi-los de chegar à estátua. Navarro, sabendo da maldição, engana 
+            Roman para abrir a estátua, revelando que é um sarcófago contendo uma múmia infectada com um 
+            vírus mutagênico no ar. Após Roman se transformar em um dos mutantes, Navarro o mata e assume 
+            o controle de seus homens, planejando vender o vírus como uma arma biológica. Nate pula no 
+            sarcófago e o monta enquanto é transportado de avião para um barco na baía. Ele se envolve e 
+            derrota Navarro, conseguindo afundar tanto o sarcófago quanto ele no fundo do oceano. Sully 
+            chega, e depois que Nate e Elena demonstram afeto um pelo outro, eles saem da ilha com vários 
+            baús de tesouro.<br>
+            <br>
+        <div class="SVGs"> <!--Imagens SVG-->
+            <img src="svg/treasure-map-svgrepo-com.svg" alt="Treasure.SVG" width="100">
+            <img src="svg/pirate-symbol-mark.svg" alt="Pirate.SVG" width="100">
+            <img src="svg/treasure-chest-free-illustration-4-svgrepo-com.svg" alt="Treasure.SVG" width="100">
+        </div>
+        
+    </section>
+
+    <section id="jogabilidade"> <!--Descrição sobre Jogabilidade-->
+        <h2>Jogabilidade</h2> 
+        <p>Uncharted: Drake's Fortune é um jogo eletrônico de ação-aventura com elementos de plataforma 
+        jogado a partir de uma perspectiva em terceira pessoa. Nate pode pular, correr, escalar, nadar 
+        e balançar-se em cordas, bem como realizar outras ações acrobáticas que permitem que o jogador 
+        percorra as ruínas nas várias áreas da ilha que Drake explora.<br>
+        <br>
+    Ao enfrentar inimigos, o jogador pode usar ataques corpo a corpo combinados a curta distância para 
+    eliminá-los ou optar por usar armas. Os ataques corpo a corpo compreendem uma variedade de socos únicos, 
+    enquanto os ataques combinados são ativados através de sequências específicas de pressionamentos de botões 
+    que, quando cronometrados corretamente, oferecem dano muito maior; o mais prejudicial deles é o "combo brutal" 
+    específico, que faz com que os inimigos soltem o dobro de munição que normalmente deixam.</p>
+        <br>
+            
+        <div class="post">
+
+    <!-- CAROUSEL -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <img src="/img/uncharted-drakes-fortune-nate&elena.jpeg" width="350px" height="220px" class="active">
+            <img src="./img/uncharted-drakes-fortune-remastered-screen-08-ps4-eu-28sep16.jpg" width="350px" height="220px">
+            <img src="./img/uncharted-drakes-fortune-screenshot-big.jpg" width="350px" height="220px">
+            <img src="./img/15-years-ago-uncharted-drakes-fortune-had-been-released-v0-v7u8zmxcfv0a1.jpg" width="350px" height="220px">
+        </div>
+
+        <!-- Botões -->
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <!-- Curtidas -->
+    <div class="like-area">
+        <div class="like-button">
+        
+        <button class="like" id="likeBtn">❤️<span id="likeCount">0 Likes</span></button>
+        
+        <button class="commentsbutton" id="openComments"><img src="./img/Comments.png" width="30px"></button>
+        </div>
+        
+        <div class="hearts-container"></div>
+        
+        
+<!-- Overlay -->
+<div id="commentsOverlay">
+    <div id="commentsBox">
+        <h3>Comentários</h3>
+
+        <div id="commentsList"></div>
+
+        <button id="closeComments">Fechar</button>
+    </div>
+</div>
+
+        <form id="form-comments">
+            <label for="nome">Nome:</label>
+           <input type="text" id="nome" name="nome" required placeholder="Nathan Drake">
+            <br>
+            <label >Comentário:</label>
+                   <textarea id="commentText" name="mensagem" minlength="2" required placeholder="Digite Aqui..." ></textarea>
+                   <br>
+                   <button class="submit" type="submit">Postar</button>
+            </form>   
+    </div>
+            <!-- POPUP -->
+    <div id="popupcomments">Mensagem enviada!</div><br>
+    <div id="comments"></div>
+            
+    </div>
+    </section>
+
+    <section id="personagens">
+        <h2>Personagens Principais</h2>
+        <ul> <!--Lista Não-Ordenada-->
+            <li><strong>Nathan Drake</strong> – Protagonista explorador habilidoso, experiente e carismático.</li>
+            <li><strong>Elena Fisher</strong> – Jornalista que acompanha a expedição e interesse romântico de Nathan.</li>
+            <li><strong>Victor Sullivan</strong> – Um veterano caçador de tesouros, mentor e amigo de longa data de Drake.</li>
+            <li><strong>Gabriel Roman</strong> – Um criminoso astuto e calculista que opera no submundo do tráfico.</li>
+            <li><strong>Atoq Navarro</strong> – Verdadeiro vilão, mentor do plano final para obter o tesouro.</li> 
+        </ul>
+        <div class="imagem"> <!--Galeria de Imagens-->
+            <img src="img/udf-ca-nathan-drake2.jpg" alt="Nathan" width="170">
+            <img src="img/udf-ca-elena-fisher2.jpg" alt="Elena" width="170" height="180">
+            <img src="img/Sully.jpeg" alt="Sully" width="170" height="180">
+            <img src="img/Gabriel_Roman_in_Drake27s_Fortune.jpg" width="170" height="180">
+            <img src="img/Atoq_Navarro.jpg" width="170" height="180">
+        </div>
+    </section>
+
+    <section class="card-section">
+        <div class="card" style="width: 26rem; height:18rem;">
+  <img src="./img/NateElena.jpg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Nathan e Elena</h5>
+    <p class="card-text"></p>
+    
+  </div>
+</div>
+    </section>
+    
+
+    <section id="tabela">
+        
+        <table class="table-bordered" border="1">
+            <thead>
+                <tr>
+                    <th>Personagens</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nathan Drake</td>
+                    <td>Protagonista explorador habilidoso, experiente e carismático.</td>
+                </tr>
+                <tr>
+                    <td>Elena Fisher</td>
+                    <td>Jornalista que acompanha a expedição e interesse romântico de Nathan.</td>
+                </tr>
+                <tr>
+                    <td>Victor Sullivan</td>
+                    <td>Um veterano caçador de tesouros, mentor e amigo de longa data de Drake.</td>
+                </tr>
+                <tr>
+                    <td>Gabriel Roman</td>
+                    <td>Um criminoso astuto e calculista que opera no submundo do tráfico.</td>
+                </tr>
+                <tr>
+                    <td>Atoq Navarro</td>
+                    <td>Verdadeiro vilão, mentor do plano final para obter o tesouro.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    
+
+    <section id="curiosidades">
+        <h2>Curiosidades</h2>
+        <ol> <!--Lista Ordenada-->
+            <li>Foi o primeiro jogo da série Uncharted.</li>
+            <li>Lançado em 2007.</li>
+            <li>Desenvolvido pela Naughty Dog.</li>
+            <li>Mesma criadora de The Last of Us.</li>
+            <li>Inspirado em filmes de aventura como Indiana Jones.</li>
+        </ol>
+    </section>
+    <section id="comentarios">
+        <h2>Comentários</h2> <!--Formulário-->
+        <form id="meuForm">
+           <label for="nome">Nome:</label>
+           <input type="text" id="Nome" name="nome" required placeholder="Nathan Drake">
+            <br>
+           <label for="email">E-mail:</label>
+           <input type="email" id="email" name="email" required placeholder="uncharted@email.com">
+            <br>
+           <label for="comentario">Comentário:</label>
+           <textarea id="mensagem" name="mensagem" minlength="2" required placeholder="Digite aqui..." ></textarea>
+           <br>
+           <button class="msgbutton" id="openmsg"><img src="./img/Comments.png" width="30px"></button>
+           <!-- Overlay -->
+<div id="msgOverlay">
+    <div id="msgBox">
+        <h3>Comentários</h3>
+
+        <div id="msgList"></div>
+
+        <button id="closemsg">Fechar</button>
+    </div>
+</div>
+           <button class="submit" type="submit">Enviar</button>
+
+           </form>
+            <!-- POPUP -->
+            <div id="popup" >Mensagem enviada!</div><br>
+
+            <div id="mensagens"></div>
+          
+    </section>
+    <footer> <!--Rodapé-->
+        <h3>Link para comprar o jogo:</h3><br> <!--Link-->
+        <a href="https://store.playstation.com/pt-br/
+        product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY">
+                https://store.playstation.com/pt-br/
+        product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY</a> <br>
+        <br>
+        <p>&copy; 2025 Uncharted Drake's Fortune - Todos os direitos reservados.</p>
+    </footer>
+    <br>
+    <br>
+    <!-- Botão Voltar ao Topo -->
+    <a href="#" class="topo">↑ Topo</a>
+    <script src="./javascript/mobile-navbar.js"></script>
+    <script src="./javascript/Comments.js"></script>
+    <script src="./javascript/Msg.js"></script>
+
+</body>
+</html>

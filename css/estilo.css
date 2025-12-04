@@ -1,0 +1,947 @@
+body {
+    background: #f5e6c5; /* Define uma cor de fundo bege clara para o corpo da página */
+    font-family: 'Roboto Slab', serif; /* Define a fonte principal como Roboto Slab com fallback para serif */
+    background-image: url("../img/mapa-antigo.jpg"); /* Define uma imagem de fundo */
+    background-size: cover; /* Faz com que a imagem de fundo cubra toda a área disponível */
+    background-attachment: fixed; /* Fixa a imagem de fundo durante a rolagem */
+    background-repeat: no-repeat; /* Evita que a imagem se repita */
+    color: #2e2e2e; /* Define a cor padrão do texto como cinza escuro */
+    margin: 0; /* Remove margens padrão do navegador */
+    padding-top: 130px; /* Remove o espaçamento interno padrão */
+    margin-top: 30px;
+    letter-spacing: 0.3px;
+}
+
+/* Menu de navegação */
+nav {
+    background-color: #3a2e1e; /* Cor marrom escura para o fundo do menu */
+    height: 15vh; /* Espaçamento vertical interno do menu */
+    width: 100%;
+    position: fixed; /* Faz o menu "grudar" no topo da tela ao rolar */
+    top: 0; /* Fixa no topo da página */
+    z-index: 1000; /* Garante que o menu fique sobreposto a outros elementos */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 8px  rgb(46, 46, 46, 0.6);
+    border-radius: 5px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none; /* Remove os marcadores da lista */
+    text-align: center; /* Centraliza os itens da lista */
+    margin: 0; /* Remove margens */
+    padding: 0; /* Remove espaçamentos internos */
+}
+
+.nav-list li {
+    letter-spacing: 1px;
+    display: inline; /* Coloca os itens em linha horizontal */
+    margin: 0 15px; /* Espaço lateral entre os itens */
+}
+
+.nav-list a {
+    padding-block: 16px;
+    color: #f5e6c5; /* Cor dos links no menu */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: bold; /* Negrito */
+    font-size: 18px; /* Tamanho da fonte */
+}
+
+.nav-list li a:hover{
+  background-color: #444;
+  border-radius: 5px;
+  color: #ffcc00;
+  padding: 5px;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* Menu Hamburguer */
+
+.mobile-menu{
+    display: none;
+    cursor: pointer;
+}
+
+.mobile-menu div{
+    width: 32px;
+    height: 2px;
+    background: #fff;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+@media (max-width: 999px){
+    body{
+        overflow-x: hidden;
+    }
+   
+    .nav-list{
+        position: fixed;
+        top: 6vh;
+        right: 0;
+        width: 50vw;
+        height: 100vh;
+        background: #3a2e1e;
+        flex-direction: column;
+        align-items: center;
+        gap: 100px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in;
+        pointer-events: auto;
+    }
+    
+    .img{
+        height: 200px;
+        width: 300px;
+    }
+
+
+
+    .topo{
+        display: none;
+    }
+
+    nav{        
+        height: 7vh;
+    }
+
+    .nav-list li{
+        margin-left: 0;
+        opacity: 0;
+    }
+
+    .nav-list a{
+        font-size: 30px;
+    }
+
+    .mobile-menu{
+        display: block;
+        position: absolute;
+        right: 5vh;
+        background-color: rgb(245, 230, 197, 0.4);
+        border-radius: 10px;
+        padding: 17px;
+    }
+    
+    
+}
+
+.nav-list.active{
+    transform: translateX(0);
+}
+
+.nav-list li a {
+  pointer-events: auto;
+}
+
+@keyframes navLinkFade{
+    from{
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+
+.mobile-menu.active .line1{
+    transform: rotate(-45deg) translate(-8px, 8px);
+}
+.mobile-menu.active .line2{
+    opacity: 0;
+}
+.mobile-menu.active .line3{
+    transform: rotate(45deg) translate(-5px, -7px);
+}
+
+
+
+/* Fim do Menu Hamburguer*/
+
+nav img.logo :hover{
+    transform: scale(1.05); /* Aumenta levemente a imagem */
+    border-radius: 30px; /* Cantos arredondados */
+    box-shadow: 0 0 15px #222; /* Sombra escura ao redor */
+    transition: transform 0.3s ease; /* Suaviza transformação ao passar mouse */
+    cursor: pointer; /* Muda o cursor para mãozinha */
+    opacity: 0.7;
+}
+
+a {
+  position: relative;          /* Define o link <a> como elemento posicionado relativamente.
+                                  Isso é necessário para que o pseudo-elemento ::after (posicionado absolutamente)
+                                  seja posicionado em relação a este link. */
+  text-decoration: none;       /* Remove o sublinhado padrão dos links. */
+}
+
+a::after {
+  content: "";                 /* Cria um pseudo-elemento após o conteúdo do <a>.
+                                  É necessário definir "content" mesmo vazio para que o pseudo-elemento apareça. */
+  position: absolute;          /* Posiciona este pseudo-elemento de forma absoluta em relação ao <a>. */
+  bottom: 0;                   /* Posiciona o pseudo-elemento na parte inferior do link. */
+  left: 50%;                   /* Começa o pseudo-elemento no meio (50%) da largura do link. */
+  width: 0;                    /* Inicialmente, a largura do pseudo-elemento é zero (invisível). */
+  height: 2px;                 /* Define a altura da “linha” (pode ser visto como uma borda). */
+  background-color: #f5e6c5;   /* Define a cor da linha (um tom claro de bege). */
+  transition: all 0.3s ease;   /* Adiciona uma transição suave de 0.3 segundos para todas as propriedades animadas. */
+  transform: translateX(-50%); /* Centraliza o pseudo-elemento horizontalmente com base no centro do link. */
+}
+
+a:hover::after {
+  width: 100%;                 /* Quando o link é "hovered" (passado o mouse por cima),
+                                  o pseudo-elemento se expande para 100% da largura do link, criando um efeito de sublinhado animado. */
+}
+
+
+
+#imagem {
+    text-align: center;
+}
+
+/* Seções da página */
+section {
+    padding: 35px 50px; /* Espaçamento interno */
+    background-color: #f5e6c5; /* Cor de fundo bege clara */
+    margin: 30px auto; /* Espaço externo e centralização automática */
+    max-width: 1000px; /* Largura máxima da seção */
+    border-radius: 10px; /* Arredonda os cantos */
+    box-shadow: 0 0 10px #aaa; /* Sombra sutil ao redor */
+}
+
+h1{
+    font-size: 35px;
+    color: #3a2e1e; /* Cor marrom escura */
+    font-weight: bold;
+}
+
+p{
+    font-size: 18px;
+}
+
+h2{
+    padding-bottom: 15px;
+    color: #3a2e1e; /* Cor marrom escura */
+    font-weight: bold;
+}
+
+
+h3{
+    color: #3a2e1e; /* Cor marrom escura */
+    font-weight: bold;
+}
+
+h4{
+    padding-bottom: 5px;
+    color: #3a2e1e; /* Cor marrom escura */
+    font-weight: bold;
+    font-size: 22px;
+}
+
+h6{
+    padding-bottom: 5px;
+    color: #3a2e1e; /* Cor marrom escura */
+    font-weight: bold;
+    font-size: 22px;
+}
+
+/* Imagem do jogo */
+.imagem {
+    display: block; /* Torna o elemento em bloco */
+    max-width: 100%; /* Largura máxima relativa ao contêiner */
+    height: auto; /* Altura automática para manter proporção */
+    margin: 20px auto; /* Centraliza e adiciona espaço vertical */
+    border: 4px solid #4a3f35; /* Borda marrom escura */
+    border-radius: 15px; /* Canto arredondado */
+    width: 100%; /* Ocupar toda a largura disponível */
+}
+
+/* Efeito de rolagem suave */
+html {
+    scroll-behavior: smooth; /* Ao clicar em âncoras, a rolagem é suave */
+}
+
+/* Botão "Voltar ao Topo" */
+.topo {
+    position: fixed; /* Fixa o botão na tela */
+    bottom: 20px; /* Distância da parte inferior */
+    right: 20px; /* Distância da direita */
+    background-color: #4a3f35; /* Cor de fundo marrom escura */
+    color: #fff3c9; /* Cor do texto (bege claro) */
+    padding: 10px 15px; /* Espaçamento interno */
+    border-radius: 10px; /* Cantos arredondados */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: bold; /* Negrito */
+    font-size: 16px; /* Tamanho da fonte */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Sombra */
+    opacity: 0.8; /* Transparência inicial */
+    transition: opacity 0.3s ease; /* Suaviza mudança de opacidade */
+    z-index: 1000; /* Mantém acima de outros elementos */
+}
+
+.topo:hover {
+    opacity: 1; /* Opacidade total ao passar o mouse */
+}
+
+
+
+/* Estilo do formulário */
+form {
+    display: flex; /* Layout flexível */
+    flex-direction: column; /* Em coluna */
+    max-width: 400px; /* Largura máxima */
+    margin: auto; /* Centraliza horizontalmente */
+}
+
+form label {
+    text-align: center; /* Centraliza o texto do label */
+    margin-top: 10px; /* Espaço acima */
+    margin-bottom: 6px; /* Espaço abaixo */
+    font-weight: bold; /* Texto em negrito */
+}
+
+form input{
+    padding: 10px; /* Espaço interno */
+    border: 1px solid #151212; /* Borda escura */
+    border-radius: 5px; /* Cantos arredondados */
+    box-shadow: 0 0 10px #4a3f35; /* Sombra com cor marrom */
+}
+
+form input:hover{
+    border-color: rgb(113, 70, 9);
+    background-color: #f0f0f0;
+    box-shadow: 0 3px 5px rgb(113, 70, 9);
+}
+
+form textarea {
+    padding: 30px; /* Espaço interno */
+    border: 1px solid #151212; /* Borda escura */
+    border-radius: 5px; /* Cantos arredondados */
+    box-shadow: 0 0 10px #4a3f35; /* Sombra com cor marrom */
+}
+
+form textarea:hover{
+    border-color: rgb(113, 70, 9);
+    background-color: #f0f0f0;
+    box-shadow: 0 3px 5px rgb(113, 70, 9);
+}
+
+/* Rodapé */
+footer {
+    text-align: center; /* Centraliza o conteúdo */
+    background: #f5e6c5; /* Fundo bege */
+    max-width: 1000px; /* Largura máxima */
+    margin: auto; /* Centraliza */
+    padding: 35px 50px; /* Espaçamento interno */
+    padding-top: 35px;
+    padding-bottom: 35px; /* Espaço adicional inferior */
+    border-radius: 8px; /* Cantos arredondados */
+    box-shadow: 0 0 10px #aaa; /* Sombra */
+}
+
+footer p {
+    color: #3a2e1e; /* Texto em marrom escuro */
+    padding-top: 15px;
+}
+
+/* Lista ordenada sem marcadores padrão */
+ol {
+    list-style: none; /* Remove numeração padrão */
+    counter-reset: contador; /* Reinicia contador personalizado */
+}
+
+ol li {
+    counter-increment: contador; /* Incrementa o contador para cada item */
+    margin-bottom: 5px; /* Espaço inferior */
+}
+
+ol li:before {
+    content: counter(contador)". "; /* Exibe número personalizado */
+    font-weight: bold; /* Negrito */
+}
+
+/* Comentários centralizados */
+#comentarios {
+    text-align: center; /* Centraliza o conteúdo */
+}
+
+/* Estilo para vídeos */
+video {
+    border-radius: 10px; /* Cantos arredondados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra sutil */
+    height: auto; /* Altura automática */
+    width: 100%;
+}
+
+/* Estilo para áudio */
+audio {
+    width: 450px; /* Define largura fixa para o player de áudio */
+    margin-top: 10px; /* Espaço a cima do áudio */
+}
+
+/* Centraliza o conteúdo de qualquer div */
+div {
+    text-align: center;
+}
+
+/* Imagens */
+nav img {
+    margin: 30px; /* Espaço em volta da imagem */
+    margin-bottom: 33px;
+}
+
+/* Remoção de borda padrão e adição de sombra na imagem com classe */
+.imagem {
+    border: none;
+    display: flex;
+    gap: 33px;
+}
+
+.imagem img {
+    border-radius: 15px; /* Cantos arredondados */
+    box-shadow: 0 0 15px #222; /* Sombra escura ao redor */
+    transition: transform 0.3s ease; /* Suaviza transformação ao passar mouse */
+}
+
+.imagem img:hover {
+    transform: scale(1.05); /* Aumenta levemente a imagem */
+    cursor: pointer; /* Muda o cursor para mãozinha */
+}
+
+/* Links do rodapé */
+footer a {
+    text-decoration: none; /* Remove sublinhado */
+}
+
+footer a:hover {
+    text-decoration: underline; /* Adiciona sublinhado ao passar o mouse */
+}
+
+.SVGs{
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+
+
+/* ELEMENTOS QUE DEVEM MUDAR NO MODO ESCURO */
+
+.btn{
+    position: absolute;
+    top: 31.3%;
+    right: 3%;
+    font-size: 25px; /* Tamanho da Fonte */
+    padding: 7px; /* Espaço interno */
+    border-radius: 25px; /* Arredondamento do Dark Mode */
+}
+
+.dark-mode section,
+.dark-mode footer {
+  background: #0f0f0f;
+  color: #ffffff;
+}
+
+.dark-mode footer a{
+    color: #4a91d0;
+}
+
+.dark-mode p{
+    color: #f5e6c5;
+}
+
+.dark-mode nav{
+    background: #0f0f0f;
+}
+
+.dark-mode .nav-list,
+.dark-mode .nav-list.active{
+    background: #0f0f0f;
+}
+
+.dark-mode .mobile-menu,
+.dark-mode .mobile-menu.active{
+    background: #383838;
+}
+
+.mobile-menu:hover,
+.mobile-menu.active:hover{
+    background: #4a3f35;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3{
+    color: rgb(113, 70, 9);
+}
+
+.dark-mode form .submit{
+    color: #bf781c;
+    background-color: #2a2520;
+}
+
+/* Linha com hover */
+.dark-mode tbody tr:hover {
+    background-color: rgb(245, 245, 245, 0.2); /* Muda o fundo ao passar o mouse */
+}
+
+
+
+.dark-mode section .imagem img{
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.3); /* Sombra ao redor */
+}
+
+.dark-mode video {
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.4); /* Sombra ao redor */
+}
+
+.dark-mode .topo{
+    background-color: #0f0f0f;
+}
+
+.dark-mode ol li:before {
+    color: rgb(113, 70, 9);
+}
+
+.dark-mode ul li strong{
+    color: rgb(113, 70, 9);
+}
+
+.dark-mode ul li::marker{
+    color: rgb(113, 70, 9);
+}
+
+.dark-mode form input:hover{
+    border-color: rgb(113, 70, 9);
+}
+
+
+.dark-mode textarea:hover{
+    border-color: rgb(113, 70, 9);
+
+}
+
+.dark-mode .SVGs img{
+    filter: brightness(0) invert(1); 
+    
+}
+
+.dark-mode .prev, .next{
+    background: none;
+}
+
+.dark-mode .like-area span{
+    color: #ffffff;
+}
+
+.dark-mode .post{
+    background-color: rgb(49, 49, 49);
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.4); /* Sombra ao redor */
+    
+}
+
+.dark-mode .carousel-container{
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.2); /* Sombra ao redor */
+}
+
+.dark-mode .card{
+    background-color: rgb(49, 49, 49);
+    color: rgb(113, 70, 9);
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.4); /* Sombra ao redor */
+}
+
+.dark-mode #imagem .imagem{
+    box-shadow: 0 0 15px rgb(255, 255, 255, 0.4); /* Sombra ao redor */
+}
+
+.dark-mode thead{
+    color: #bf781c;
+}
+
+.dark-mode .msgbutton{
+    filter: brightness(0) invert(1);
+    background: none;
+}
+
+.dark-mode .commentsbutton{
+    filter: brightness(0) invert(1);
+}
+
+.dark-mode table{
+    background-color: rgb(53, 53, 53);
+}
+
+/* Modo claro */
+section, footer {
+  background: #f5e6c5;
+  color: #000000;
+  transition: .3s;
+}
+
+
+/* Botões */
+form .submit {
+    padding: 10px 20px; /* Espaço interno */
+    font-size: 14px; /* Tamanho da fonte */
+    font-family: 'Roboto Slab', serif; /* Fonte do botão */
+    border: none; /* Remove borda padrão */
+    border-radius: 20px; /* Cantos arredondados */
+    background: #222; /* Fundo preto */
+    color: white; /* Texto branco */
+    cursor: pointer; /* Mostra ponteiro ao passar o mouse */
+    position: relative; /* Permite posicionar elementos filhos (como ::after) */
+    transition: background 0.5s ease; /* Transição de fundo suave */
+    box-shadow: 0 0 10px #4a3f35; /* Sombra do botão */
+}
+
+
+
+
+form .submit:hover {
+    background: #4a3f35; /* Cor ao passar o mouse no botão */
+}
+
+/* Estilização da área da tabela */
+#tabela {
+    display: flex; /* Layout flexível */
+    text-align: center; /* Centraliza texto */
+    justify-content: center; /* Centraliza a tabela horizontalmente */
+    
+}
+
+/* Estilo geral da tabela */
+table {
+    background-color: #e6ded2;
+    height: 300px;
+    width: 80%; /* Largura da tabela */
+    margin: 20px auto; /* Centraliza e dá espaço externo */
+    border-collapse: collapse; /* Remove espaçamento entre células */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Sombra suave */
+    
+}
+
+/* Cabeçalho da tabela */
+thead {
+    background-color: #4a3f35; /* Fundo marrom escuro */
+    color: #f5e6c5; /* Texto bege claro */
+    font-family: Arial, sans-serif; /* Fonte usada */
+}
+
+/* Células do cabeçalho */
+th {
+    padding: 12px; /* Espaço interno */
+    border-bottom: 2px solid #ddd; /* Linha inferior */
+}
+
+/* Células do corpo */
+td {
+    padding: 10px; /* Espaço interno */
+    border-bottom: 1px solid #ddd; /* Linha inferior */
+}
+
+
+/* Linha com hover */
+tbody tr:hover {
+    background-color: #f5f5f5; /* Muda o fundo ao passar o mouse */
+}
+
+/* CARD */
+.card {
+    background: rgb(214, 189, 165);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    border: 1px solid rgb(141, 112, 86);
+}
+
+
+
+.card-section{
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgb(0, 0, 0);
+    cursor: pointer;
+}
+
+
+/* Imagem */
+.card img {
+    width: auto;
+    border-radius: 12px;
+    margin: 10px;
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+
+/* Título */
+.card h5 {
+    font-size: 22px;
+}
+
+
+.post {
+    margin: auto;
+    background: rgb(249, 235, 208);
+    width: 550px;
+    height: auto;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    
+}
+
+
+/* ===== CAROUSEL ===== */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0 ,0 ,0.7);
+}
+
+.carousel img {
+    width: 550px;
+    height: 360px;
+    display: none;
+    transition: all 0.6s ease;   /* ANIMAÇÃO */
+    
+}
+
+
+.carousel img.active {
+    display: block;
+}
+
+/* Botões do carousel */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+
+
+.prev:hover, .next:hover{
+    color: #6a6a6a;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Curtidas */
+.like-area {
+    margin-top: 12px;
+    align-items: center;
+    gap: 10px;
+}
+
+#likeBtn {
+    background: rgb(186, 63, 102);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.like-button{
+    display: flex;
+    align-items: center;
+}
+
+.like{
+    display: flex;
+    gap: 10px;
+}
+
+.commentsbutton{
+    position: relative;
+    left: 70.2%;
+    background: none;
+    border: none;
+    
+}
+
+
+
+.msgbutton{
+    margin-bottom: 20px;
+    background: none;
+    border: none;
+}
+
+
+
+#likeBtn:hover {
+    background: #ff004c;
+}
+
+/* Container onde os corações aparecem */
+.hearts-container {
+    position: relative;
+    left: 22%;
+}
+
+/* Coração animado */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fly 1s ease-out forwards;
+    opacity: 0;
+}
+
+/* Animação de subir + desaparecer */
+@keyframes fly {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-40px) scale(1.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-80px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/*Comentarios*/
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #4CAF50;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+#mensagem {
+    margin-top: 10px;
+    background: #f3f3f3;
+    border-radius: 8px;
+}
+
+.msg {
+    background: #c6bfb0;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid #4a3f35;
+    border-right: 4px solid #4a3f35;
+    border-radius: 5px;
+}
+
+
+    /*Comentarios(POST)*/
+
+#popupcomments {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #4CAF50;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+#commentsList {
+    margin-top: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comments {
+    color: #000;
+    background: #c6bfb0;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid #4a3f35;
+    border-right: 4px solid #4a3f35;
+    border-radius: 5px;
+}
+
+/* fundo escuro */
+#commentsOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* caixa dos comentários */
+#commentsBox {
+    background: #fff;
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 10px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* fundo escuro */
+#msgOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* caixa dos comentários */
+#msgBox {
+    color: #000;
+    background: #fff;
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 10px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+
+
